@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>{{ app_name }}</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<aside><div class="brand">✈ <b>{{ app_name }}</b><small>ACTIVITY CONSOLE</small></div>
+<nav><a class="active">⌂ Главная</a><a href="#events">▤ События</a><a href="#about">ⓘ О проекте</a></nav>
+<div class="side-note">Сбор только событий из чатов и каналов, где бот присутствует с разрешением участников.</div></aside>
+<main class="content"><header><div><span class="dot"></span> Система работает <small> · панель владельца</small></div>
+<form method="post" action="/logout"><button class="ghost">Выйти</button></form></header>
+<section class="hero"><div><p class="eyebrow">PRIVATE ADMIN DASHBOARD</p><h1>Добро пожаловать</h1>
+<p>Прозрачный журнал событий Telegram для подключённых групп и каналов.</p></div><div class="heroicon">✦</div></section>
+<section class="stats"><article><small>Всего событий</small><strong>{{ total }}</strong><span>Сохранено в базе</span></article>
+<article><small>Последние записи</small><strong>{{ events|length }}</strong><span>Максимум 100 в ленте</span></article>
+<article><small>Доступ</small><strong>ADMIN</strong><span>Только владелец</span></article></section>
+<section class="panel" id="events"><div class="panelhead"><div><h2>Лента событий</h2><p>Данные, которые Telegram передал боту</p></div><span class="live">● LIVE LOG</span></div>
+<div class="tablewrap"><table><thead><tr><th>Время (UTC)</th><th>Тип</th><th>Чат / канал</th><th>Автор</th><th>Содержание</th></tr></thead><tbody>
+{% for e in events %}<tr><td>{{ e.created_at.strftime('%Y-%m-%d %H:%M:%S') if e.created_at else '' }}</td><td><span class="tag">{{ e.kind }}</span></td><td>{{ e.source }}</td><td>{{ e.actor }}</td><td>{{ e.summary }}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">Событий пока нет. Добавь бота в выбранную группу или канал с разрешения участников.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel" id="about"><h2>Ограничения Telegram</h2><p>Бот не получает глобальный онлайн пользователей, скрытый статус, чужие личные переписки или список личных отправителей. Username не является разрешением на наблюдение. Для мониторинга доступны только обновления из чатов и каналов, куда бот добавлен.</p></section>
+<footer>tgskamon · Secure owner access · Не публикуй токены и пароли</footer></main></body></html>

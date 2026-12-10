@@ -1,0 +1,6 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>tgskamon — вход</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="login"><main class="loginbox"><div class="logo">✦</div><h1>tgskamon</h1><p>Панель администратора</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="post" action="/login"><input type="password" name="password" placeholder="Пароль администратора" required autofocus>
+<button type="submit">Войти</button></form><small>Доступ только владельцу проекта.</small></main></body></html>
